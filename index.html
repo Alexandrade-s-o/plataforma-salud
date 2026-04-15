@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Reto: 5 Días para Dormir Mejor</title>
+    <meta name="description" content="Plataforma del reto de bienestar: 5 días para dormir mejor y reducir el estrés. Comparte tu evidencia diaria.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Particles background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🌿 RETO DE BIENESTAR</div>
+            <h1 class="hero-title">5 Días para<br><span class="gradient-text">Dormir Mejor</span></h1>
+            <p class="hero-subtitle">Reduce el estrés y mejora tu calidad de sueño con retos diarios sencillos</p>
+            <div class="hero-dates">
+                <span class="date-badge">📅 Del 13 al 17</span>
+            </div>
+            <button class="cta-button" onclick="scrollToChallenge()">
+                Comenzar el Reto
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+            </button>
+        </div>
+        <div class="hero-illustration">
+            <div class="moon"></div>
+            <div class="stars">
+                <div class="star" style="--delay: 0s; --x: 20%; --y: 15%;"></div>
+                <div class="star" style="--delay: 0.5s; --x: 80%; --y: 25%;"></div>
+                <div class="star" style="--delay: 1s; --x: 50%; --y: 10%;"></div>
+                <div class="star" style="--delay: 1.5s; --x: 30%; --y: 35%;"></div>
+                <div class="star" style="--delay: 2s; --x: 70%; --y: 5%;"></div>
+                <div class="star" style="--delay: 0.3s; --x: 10%; --y: 20%;"></div>
+                <div class="star" style="--delay: 1.2s; --x: 90%; --y: 15%;"></div>
+                <div class="star" style="--delay: 0.8s; --x: 60%; --y: 30%;"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Days Navigation -->
+    <nav class="days-nav" id="daysNav">
+        <div class="days-nav-inner">
+            <button class="day-tab active" data-day="1" onclick="showDay(1)">
+                <span class="day-emoji">📵</span>
+                <span class="day-label">Día 1</span>
+            </button>
+            <button class="day-tab" data-day="2" onclick="showDay(2)">
+                <span class="day-emoji">😌</span>
+                <span class="day-label">Día 2</span>
+            </button>
+            <button class="day-tab" data-day="3" onclick="showDay(3)">
+                <span class="day-emoji">🚶‍♀️</span>
+                <span class="day-label">Día 3</span>
+            </button>
+            <button class="day-tab" data-day="4" onclick="showDay(4)">
+                <span class="day-emoji">🌙</span>
+                <span class="day-label">Día 4</span>
+            </button>
+            <button class="day-tab" data-day="5" onclick="showDay(5)">
+                <span class="day-emoji">🙏</span>
+                <span class="day-label">Día 5</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Challenge Section -->
+    <main class="challenge-section" id="challengeSection">
+
+        <!-- Day 1 -->
+        <section class="day-card visible" id="day-1">
+            <div class="day-header">
+                <div class="day-number">01</div>
+                <div class="day-info">
+                    <span class="day-weekday">Lunes</span>
+                    <h2 class="day-title">Desconexión Digital</h2>
+                </div>
+                <div class="day-icon">📵</div>
+            </div>
+            <div class="day-body">
+                <div class="challenge-desc">
+                    <div class="challenge-icon">👉</div>
+                    <p>Evita el uso de pantallas <strong>(celular, TV, computador)</strong> 30 minutos antes de dormir.</p>
+                </div>
+                <div class="evidence-section">
+                    <div class="evidence-header">
+                        <span class="evidence-icon">📸</span>
+                        <span>Evidencia: Foto de tu espacio de descanso o mensaje confirmando el cumplimiento.</span>
+                    </div>
+                    <div class="upload-zone" id="upload-1" onclick="document.getElementById('file-1').click()">
+                        <input type="file" id="file-1" accept="image/*" onchange="handleUpload(1, this)" hidden>
+                        <div class="upload-placeholder" id="placeholder-1">
+                            <div class="upload-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </div>
+                            <p class="upload-text">Toca para subir tu foto</p>
+                            <p class="upload-hint">JPG, PNG — máx 10MB</p>
+                        </div>
+                        <img id="preview-1" class="upload-preview" style="display:none" alt="Evidencia Día 1">
+                    </div>
+                    <div class="message-area">
+                        <input type="text" id="name-1" class="name-input" placeholder="Tu nombre...">
+                        <textarea id="msg-1" class="msg-input" placeholder="Escribe un mensaje corto (opcional)..." rows="2"></textarea>
+                        <button class="submit-btn" id="submit-1" onclick="submitEvidence(1)">
+                            <span>Enviar Evidencia</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- Gallery -->
+            <div class="gallery-section" id="gallery-section-1">
+                <h3 class="gallery-title">🎯 Evidencias del Equipo</h3>
+                <div class="gallery-grid" id="gallery-1"></div>
+                <p class="gallery-empty" id="empty-1">Aún no hay evidencias. ¡Sé el primero! 🚀</p>
+            </div>
+        </section>
+
+        <!-- Day 2 -->
+        <section class="day-card" id="day-2">
+            <div class="day-header">
+                <div class="day-number">02</div>
+                <div class="day-info">
+                    <span class="day-weekday">Martes</span>
+                    <h2 class="day-title">Respira y Relájate</h2>
+                </div>
+                <div class="day-icon">😌</div>
+            </div>
+            <div class="day-body">
+                <div class="challenge-desc">
+                    <div class="challenge-icon">👉</div>
+                    <p>Realiza <strong>5 minutos de respiración consciente</strong> antes de dormir.</p>
+                </div>
+                <div class="breathing-guide">
+                    <div class="breath-circle" id="breathCircle">
+                        <span class="breath-text" id="breathText">Iniciar</span>
+                    </div>
+                    <p class="breath-instruction">💡 Inhalar 4s — Sostener 4s — Exhalar 4s</p>
+                    <button class="breath-btn" id="breathBtn" onclick="toggleBreathing()">Iniciar Ejercicio</button>
+                </div>
+                <div class="evidence-section">
+                    <div class="evidence-header">
+                        <span class="evidence-icon">📸</span>
+                        <span>Evidencia: Selfie relajado/a o mensaje contando cómo te sentiste.</span>
+                    </div>
+                    <div class="upload-zone" id="upload-2" onclick="document.getElementById('file-2').click()">
+                        <input type="file" id="file-2" accept="image/*" onchange="handleUpload(2, this)" hidden>
+                        <div class="upload-placeholder" id="placeholder-2">
+                            <div class="upload-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </div>
+                            <p class="upload-text">Toca para subir tu foto</p>
+                            <p class="upload-hint">JPG, PNG — máx 10MB</p>
+                        </div>
+                        <img id="preview-2" class="upload-preview" style="display:none" alt="Evidencia Día 2">
+                    </div>
+                    <div class="message-area">
+                        <input type="text" id="name-2" class="name-input" placeholder="Tu nombre...">
+                        <textarea id="msg-2" class="msg-input" placeholder="¿Cómo te sentiste? (opcional)..." rows="2"></textarea>
+                        <button class="submit-btn" id="submit-2" onclick="submitEvidence(2)">
+                            <span>Enviar Evidencia</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-section" id="gallery-section-2">
+                <h3 class="gallery-title">🎯 Evidencias del Equipo</h3>
+                <div class="gallery-grid" id="gallery-2"></div>
+                <p class="gallery-empty" id="empty-2">Aún no hay evidencias. ¡Sé el primero! 🚀</p>
+            </div>
+        </section>
+
+        <!-- Day 3 -->
+        <section class="day-card" id="day-3">
+            <div class="day-header">
+                <div class="day-number">03</div>
+                <div class="day-info">
+                    <span class="day-weekday">Miércoles</span>
+                    <h2 class="day-title">Activa tu Cuerpo</h2>
+                </div>
+                <div class="day-icon">🚶‍♀️</div>
+            </div>
+            <div class="day-body">
+                <div class="challenge-desc">
+                    <div class="challenge-icon">👉</div>
+                    <p>Realiza al menos <strong>20 minutos de actividad física</strong> durante el día.</p>
+                </div>
+                <div class="evidence-section">
+                    <div class="evidence-header">
+                        <span class="evidence-icon">📸</span>
+                        <span>Evidencia: Foto caminando, haciendo ejercicio o registro del paso.</span>
+                    </div>
+                    <div class="upload-zone" id="upload-3" onclick="document.getElementById('file-3').click()">
+                        <input type="file" id="file-3" accept="image/*" onchange="handleUpload(3, this)" hidden>
+                        <div class="upload-placeholder" id="placeholder-3">
+                            <div class="upload-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </div>
+                            <p class="upload-text">Toca para subir tu foto</p>
+                            <p class="upload-hint">JPG, PNG — máx 10MB</p>
+                        </div>
+                        <img id="preview-3" class="upload-preview" style="display:none" alt="Evidencia Día 3">
+                    </div>
+                    <div class="message-area">
+                        <input type="text" id="name-3" class="name-input" placeholder="Tu nombre...">
+                        <textarea id="msg-3" class="msg-input" placeholder="¿Qué actividad hiciste? (opcional)..." rows="2"></textarea>
+                        <button class="submit-btn" id="submit-3" onclick="submitEvidence(3)">
+                            <span>Enviar Evidencia</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-section" id="gallery-section-3">
+                <h3 class="gallery-title">🎯 Evidencias del Equipo</h3>
+                <div class="gallery-grid" id="gallery-3"></div>
+                <p class="gallery-empty" id="empty-3">Aún no hay evidencias. ¡Sé el primero! 🚀</p>
+            </div>
+        </section>
+
+        <!-- Day 4 -->
+        <section class="day-card" id="day-4">
+            <div class="day-header">
+                <div class="day-number">04</div>
+                <div class="day-info">
+                    <span class="day-weekday">Jueves</span>
+                    <h2 class="day-title">Rutina de Sueño</h2>
+                </div>
+                <div class="day-icon">🌙</div>
+            </div>
+            <div class="day-body">
+                <div class="challenge-desc">
+                    <div class="challenge-icon">👉</div>
+                    <p>Duerme a una hora fija y <strong>evita comidas pesadas</strong> en la noche.</p>
+                </div>
+                <div class="evidence-section">
+                    <div class="evidence-header">
+                        <span class="evidence-icon">📸</span>
+                        <span>Evidencia: Foto de algo que represente tu rutina (té, libro, luz tenue).</span>
+                    </div>
+                    <div class="upload-zone" id="upload-4" onclick="document.getElementById('file-4').click()">
+                        <input type="file" id="file-4" accept="image/*" onchange="handleUpload(4, this)" hidden>
+                        <div class="upload-placeholder" id="placeholder-4">
+                            <div class="upload-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </div>
+                            <p class="upload-text">Toca para subir tu foto</p>
+                            <p class="upload-hint">JPG, PNG — máx 10MB</p>
+                        </div>
+                        <img id="preview-4" class="upload-preview" style="display:none" alt="Evidencia Día 4">
+                    </div>
+                    <div class="message-area">
+                        <input type="text" id="name-4" class="name-input" placeholder="Tu nombre...">
+                        <textarea id="msg-4" class="msg-input" placeholder="¿Cómo fue tu rutina? (opcional)..." rows="2"></textarea>
+                        <button class="submit-btn" id="submit-4" onclick="submitEvidence(4)">
+                            <span>Enviar Evidencia</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-section" id="gallery-section-4">
+                <h3 class="gallery-title">🎯 Evidencias del Equipo</h3>
+                <div class="gallery-grid" id="gallery-4"></div>
+                <p class="gallery-empty" id="empty-4">Aún no hay evidencias. ¡Sé el primero! 🚀</p>
+            </div>
+        </section>
+
+        <!-- Day 5 -->
+        <section class="day-card" id="day-5">
+            <div class="day-header">
+                <div class="day-number">05</div>
+                <div class="day-info">
+                    <span class="day-weekday">Viernes</span>
+                    <h2 class="day-title">Gratitud y Calma</h2>
+                </div>
+                <div class="day-icon">🙏</div>
+            </div>
+            <div class="day-body">
+                <div class="challenge-desc">
+                    <div class="challenge-icon">👉</div>
+                    <p>Antes de dormir, escribe <strong>3 cosas por las que estés agradecido/a</strong>.</p>
+                </div>
+                <div class="gratitude-section">
+                    <div class="gratitude-input-group">
+                        <div class="gratitude-item">
+                            <span class="gratitude-num">1</span>
+                            <input type="text" class="gratitude-input" id="grat-1" placeholder="Estoy agradecido/a por...">
+                        </div>
+                        <div class="gratitude-item">
+                            <span class="gratitude-num">2</span>
+                            <input type="text" class="gratitude-input" id="grat-2" placeholder="Estoy agradecido/a por...">
+                        </div>
+                        <div class="gratitude-item">
+                            <span class="gratitude-num">3</span>
+                            <input type="text" class="gratitude-input" id="grat-3" placeholder="Estoy agradecido/a por...">
+                        </div>
+                    </div>
+                </div>
+                <div class="evidence-section">
+                    <div class="evidence-header">
+                        <span class="evidence-icon">📸</span>
+                        <span>Evidencia: Foto (opcional) o mensaje compartiendo una de ellas.</span>
+                    </div>
+                    <div class="upload-zone" id="upload-5" onclick="document.getElementById('file-5').click()">
+                        <input type="file" id="file-5" accept="image/*" onchange="handleUpload(5, this)" hidden>
+                        <div class="upload-placeholder" id="placeholder-5">
+                            <div class="upload-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </div>
+                            <p class="upload-text">Toca para subir tu foto</p>
+                            <p class="upload-hint">JPG, PNG — máx 10MB</p>
+                        </div>
+                        <img id="preview-5" class="upload-preview" style="display:none" alt="Evidencia Día 5">
+                    </div>
+                    <div class="message-area">
+                        <input type="text" id="name-5" class="name-input" placeholder="Tu nombre...">
+                        <textarea id="msg-5" class="msg-input" placeholder="Comparte una de tus gratitudes (opcional)..." rows="2"></textarea>
+                        <button class="submit-btn" id="submit-5" onclick="submitEvidence(5)">
+                            <span>Enviar Evidencia</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-section" id="gallery-section-5">
+                <h3 class="gallery-title">🎯 Evidencias del Equipo</h3>
+                <div class="gallery-grid" id="gallery-5"></div>
+                <p class="gallery-empty" id="empty-5">Aún no hay evidencias. ¡Sé el primero! 🚀</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Trophy / Closing -->
+    <section class="closing-section" id="closing">
+        <div class="trophy-container">
+            <div class="trophy-glow"></div>
+            <div class="trophy-emoji">🏆</div>
+        </div>
+        <h2 class="closing-title">¡Cierre del Reto!</h2>
+        <p class="closing-text">Felicidades por completar los 5 días. Tu bienestar es lo más importante. Sigue con estos hábitos saludables.</p>
+        <div class="stats-row" id="statsRow">
+            <div class="stat-card">
+                <span class="stat-number" id="totalPhotos">0</span>
+                <span class="stat-label">Fotos subidas</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="totalParticipants">0</span>
+                <span class="stat-label">Participantes</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="totalDays">5</span>
+                <span class="stat-label">Días de reto</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <img id="lightbox-img" src="" alt="Evidencia ampliada">
+        <div class="lightbox-info" id="lightbox-info"></div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✅</span>
+        <span class="toast-msg">¡Evidencia enviada exitosamente!</span>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Subiendo evidencia...</p>
+    </div>
+
+    <footer class="footer">
+        <p>🌿 Reto de Bienestar — Cuidemos nuestra salud juntos 💚</p>
+    </footer>
+
+    <!-- Supabase CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
