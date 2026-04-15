@@ -5,7 +5,7 @@
 // ─── Configuración de Supabase ───
 const supabaseUrl = 'https://oqmomudrplcxgldbrwvl.supabase.co';
 const supabaseKey = 'sb_publishable_oVFMjR0Upwl6IXV3yD9c7Q_DAFcaphz'; // Si esta key te da error, busca la 'anon public' (normalmente empieza con eyJ)
-const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
 
 // ─── State ───
 let currentDay = 1;
@@ -145,14 +145,14 @@ async function submitEvidence(day) {
             const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}.${fileExt}`;
             const filePath = `${fileName}`; // guardado en la raíz del bucket 'evidencias'
 
-            const { data: uploadData, error: uploadError } = await supabase.storage
+            const { data: uploadData, error: uploadError } = await supabaseClient.storage
                 .from('evidencias')
                 .upload(filePath, file);
 
             if (uploadError) throw new Error('Error al subir la imagen: ' + uploadError.message);
 
             // Obtener URL pública de la imagen
-            const { data: publicUrlData } = supabase.storage
+            const { data: publicUrlData } = supabaseClient.storage
                 .from('evidencias')
                 .getPublicUrl(filePath);
                 
@@ -160,7 +160,7 @@ async function submitEvidence(day) {
         }
 
         // 2. Guardar en Base de Datos Supabase (Tabla 'evidencias')
-        const { error: insertError } = await supabase
+        const { error: insertError } = await supabaseClient
             .from('evidencias')
             .insert([{ day: day, name: name, msg: msg, img_url: img_url }]);
 
@@ -196,7 +196,7 @@ function toggleLoading(show) {
 // ─── Gallery Global Fetch ───
 async function loadAllGalleries() {
     try {
-        const { data, error } = await supabase
+        const { data, error } = await supabaseClient
             .from('evidencias')
             .select('*')
             .order('created_at', { ascending: false });
